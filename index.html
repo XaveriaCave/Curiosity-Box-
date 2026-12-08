@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="light-mode">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curiousity Box.io — Visual Learning Tracks &amp; AI Quizzes</title>
+    <meta name="description" content="An AI-powered visual learning social platform with curated CS tracks, visual cheat sheets and mindmaps, Gemini AI quizzes, daily streaks, and an optional 3D study room." />
+    <meta property="og:title" content="Curiousity Box.io — Visual Learning Tracks & AI Quizzes" />
+    <meta property="og:description" content="An AI-powered visual learning social platform with curated CS tracks, visual cheat sheets and mindmaps, Gemini AI quizzes, daily streaks, and an optional 3D study room." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F9FAFB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Curiousity Box.io" />
+    <link rel="icon" type="image/svg+xml" href="/assets/aistudio/logo-icon_ef48026f.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('memora_theme_mode_v1') === 'dark') {
+          document.documentElement.classList.remove('light-mode');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[var(--canvas-bg)] text-[var(--text-primary)] antialiased overflow-x-hidden selection:bg-[var(--brand-accent)] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

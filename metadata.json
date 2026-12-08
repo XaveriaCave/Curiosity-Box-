@@ -1,0 +1,6 @@
+{
+  "name": "Curiousity Box.io",
+  "description": "An AI-powered visual learning social platform with curated CS tracks, visual cheat sheets and mindmaps, Gemini AI quizzes, daily streaks, and an optional 3D study room.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
