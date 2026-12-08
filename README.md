@@ -56,11 +56,13 @@ npm install
 ---
 
 ### Step 3: Create & Configure `.env`
-Copy the template file to `.env` (`.env` is gitignored and must never be committed):
+Copy the template file to `.env` (both `.env` and `firebase-applet-config.json` are gitignored and must never be committed to GitHub):
 
 ```bash
 cp .env.example .env
 ```
+
+> **Security Note:** Restrict your Firebase Web API key in **Google Cloud Console → APIs & Services → Credentials** using **Application restrictions (HTTP referrers)** and **API restrictions** (allow only Firebase Identity Toolkit / Token Service APIs — never leave paid APIs like Generative Language API unrestricted on a client-side key). Keep `GEMINI_API_KEY` strictly in server-side `.env` or Cloud Secret Manager.
 
 Fill in every variable in `.env`:
 

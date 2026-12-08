@@ -216,17 +216,39 @@ const defaultAllowedOrigins = [
 const allowedOriginSet = new Set(defaultAllowedOrigins);
 
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow same-origin / server-to-server requests with no Origin header
-      if (!origin) return callback(null, true);
-      if (allowedOriginSet.has(origin) || origin.endsWith('.run.app')) {
-        return callback(null, true);
+  cors<express.Request>((req, callback) => {
+    const origin = req.headers.origin;
+    const baseOptions = {
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    };
+
+    // Allow same-origin / server-to-server requests with no Origin header
+    if (!origin) {
+      return callback(null, { ...baseOptions, origin: true });
+    }
+
+    let isAllowed = allowedOriginSet.has(origin);
+    if (!isAllowed) {
+      try {
+        const parsedOrigin = new URL(origin);
+        const requestHost = req.get('host');
+        if (
+          (parsedOrigin.protocol === 'https:' || parsedOrigin.protocol === 'http:') &&
+          requestHost &&
+          parsedOrigin.host === requestHost
+        ) {
+          isAllowed = true;
+        }
+      } catch {
+        isAllowed = false;
       }
-      return callback(new Error('Origin not allowed by CORS'));
-    },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    }
+
+    if (isAllowed) {
+      return callback(null, { ...baseOptions, origin: true });
+    }
+    return callback(new Error('Origin not allowed by CORS'));
   })
 );
 
@@ -362,7 +384,7 @@ Requirements:
     });
   } catch (err: any) {
     console.error('Server quiz generation error:', err);
-    return res.status(500).json({ error: err.message || 'Failed to generate quiz' });
+    return res.status(500).json({ error: 'Failed to generate quiz. Please try again.' });
   }
 });
 

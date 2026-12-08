@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Film, Loader2, ExternalLink } from 'lucide-react';
+import { sanitizeHttpUrl } from '../utils/sanitize';
 
 interface GifResult {
   id: string;
@@ -90,12 +91,22 @@ export const GifPicker: React.FC<GifPickerProps> = ({ selectedUrl, onSelectGif }
       const res = await fetch(endpoint);
       if (!res.ok) throw new Error(`Giphy API ${res.status}`);
       const json = await res.json();
-      const mapped: GifResult[] = (json.data || []).map((item: any) => ({
-        id: item.id,
-        title: item.title || 'GIF',
-        url: item.images?.original?.url || item.images?.downsized_medium?.url || '',
-        previewUrl: item.images?.fixed_width_small?.url || item.images?.fixed_width?.url || '',
-      })).filter((g: GifResult) => Boolean(g.url));
+      const mapped: GifResult[] = (json.data || [])
+        .map((item: any) => {
+          const safeUrl = sanitizeHttpUrl(
+            item.images?.original?.url || item.images?.downsized_medium?.url
+          );
+          const safePreviewUrl = sanitizeHttpUrl(
+            item.images?.fixed_width_small?.url || item.images?.fixed_width?.url
+          );
+          return {
+            id: String(item.id || ''),
+            title: typeof item.title === 'string' && item.title.trim() ? item.title : 'GIF',
+            url: safeUrl || '',
+            previewUrl: safePreviewUrl || safeUrl || '',
+          };
+        })
+        .filter((g: GifResult) => Boolean(g.url));
       setResults(mapped.length > 0 ? mapped : CURATED_STEM_GIFS);
     } catch {
       setApiNotice('Could not reach Giphy API — showing curated STEM GIFs.');
@@ -155,6 +166,8 @@ export const GifPicker: React.FC<GifPickerProps> = ({ selectedUrl, onSelectGif }
 
       <div className="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1">
         {results.map((gif) => {
+          const safeImgSrc = sanitizeHttpUrl(gif.previewUrl || gif.url);
+          if (!safeImgSrc) return null;
           const isSelected = selectedUrl === gif.url;
           return (
             <button
@@ -169,7 +182,7 @@ export const GifPicker: React.FC<GifPickerProps> = ({ selectedUrl, onSelectGif }
               title={gif.title}
             >
               <img
-                src={gif.previewUrl || gif.url}
+                src={safeImgSrc}
                 alt={gif.title}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -182,19 +195,32 @@ export const GifPicker: React.FC<GifPickerProps> = ({ selectedUrl, onSelectGif }
         })}
       </div>
 
-      {selectedUrl && (
-        <div className="flex items-center justify-between text-[10px] font-mono text-[var(--accent-success)] pt-1">
-          <span className="truncate max-w-[85%]">Selected: {selectedUrl}</span>
-          <a
-            href={selectedUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 text-[var(--brand-accent)] hover:underline shrink-0"
-          >
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        </div>
-      )}
+      {selectedUrl && (() => {
+        const safeSelectedUrl = sanitizeHttpUrl(selectedUrl);
+        return (
+          <div className="flex items-center justify-between text-[10px] font-mono pt-1">
+            <span
+              className={`truncate max-w-[85%] ${
+                safeSelectedUrl ? 'text-[var(--accent-success)]' : 'text-[var(--accent-danger)]'
+              }`}
+            >
+              {safeSelectedUrl
+                ? `Selected: ${safeSelectedUrl}`
+                : 'Invalid GIF URL (must start with https:// or http://)'}
+            </span>
+            {safeSelectedUrl && (
+              <a
+                href={safeSelectedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 text-[var(--brand-accent)] hover:underline shrink-0"
+              >
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };
