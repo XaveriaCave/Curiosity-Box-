@@ -136,7 +136,7 @@ export const BottomSystrayNav: React.FC = () => {
       className="lg:hidden fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100vw-24px)]"
     >
       <div
-        className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 rounded-full border backdrop-blur-xl transition-colors duration-200 ${
+        className={`flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 rounded-full border backdrop-blur-xl transition-colors duration-200 ${
           isLight
             ? 'bg-white/92 border-slate-200/95 shadow-[0_10px_30px_rgba(15,23,42,0.14)]'
             : 'bg-[#0B2824]/92 border-[#14443E] shadow-[0_12px_36px_rgba(0,0,0,0.55)]'
