@@ -14,9 +14,7 @@ import {
   PenTool,
   X,
   Eye,
-  Settings,
   CheckCircle2,
-  MessageSquare,
 } from 'lucide-react';
 
 interface SidebarDrawerProps {
@@ -142,19 +140,6 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({ isOpen, onClose })
               <button
                 type="button"
                 onClick={() => {
-                  setCurrentView('campus3d');
-                  onClose();
-                }}
-                className="flex flex-col items-start p-2.5 rounded-xl bg-[var(--canvas-bg)] border border-[var(--border-primary)] hover:border-[var(--brand-accent)] text-left group transition-all"
-              >
-                <Layers className="w-4 h-4 text-[var(--brand-accent)] mb-1 group-hover:scale-110 transition-transform" />
-                <span className="text-xs font-mono font-medium text-[var(--text-primary)]">My Room</span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">3D Study Hall</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
                   if (!requireAuth('start an AI quiz')) return;
                   startQuiz('Distributed Systems & Architecture');
                   onClose();
@@ -187,11 +172,15 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({ isOpen, onClose })
                   setActiveModal('notes');
                   onClose();
                 }}
-                className="flex flex-col items-start p-2.5 rounded-xl bg-[var(--canvas-bg)] border border-[var(--border-primary)] hover:border-[var(--accent-success)] text-left group transition-all"
+                className="col-span-2 flex items-center justify-between p-2.5 rounded-xl bg-[var(--canvas-bg)] border border-[var(--border-primary)] hover:border-[var(--accent-success)] text-left group transition-all"
               >
-                <PenTool className="w-4 h-4 text-[var(--accent-success)] mb-1 group-hover:scale-110 transition-transform" />
-                <span className="text-xs font-mono font-medium text-[var(--text-primary)]">Desk Notes</span>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">Scratchpad</span>
+                <div className="flex items-center gap-2.5">
+                  <PenTool className="w-4 h-4 text-[var(--accent-success)] group-hover:scale-110 transition-transform" />
+                  <div>
+                    <span className="text-xs font-mono font-medium text-[var(--text-primary)] block">Desk Notes</span>
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] block">Personal Scratchpad</span>
+                  </div>
+                </div>
               </button>
             </div>
           </div>
@@ -243,51 +232,23 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({ isOpen, onClose })
               })}
             </div>
           </div>
-
-          {/* Beta Feedback CTA */}
-          <div>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveModal('feedback');
-                onClose();
-              }}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[var(--canvas-bg)] border border-[var(--border-primary)] hover:border-[var(--brand-accent)] text-xs font-mono font-semibold text-[var(--brand-accent)] transition-all"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Beta feedback</span>
-            </button>
-          </div>
         </div>
 
         {/* Drawer Footer User Snapshot */}
         <div className="p-3 border-t border-[var(--border-primary)] bg-[var(--canvas-bg)]">
           {isLoggedIn ? (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-bg)] border border-[var(--border-primary)] flex items-center justify-center text-sm shrink-0">
-                  {getAvatarEmoji(user.avatarId)}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-mono font-medium text-[var(--text-primary)] truncate max-w-[130px]">
-                    {user.displayName}
-                  </p>
-                  <p className="text-[10px] font-mono text-[var(--brand-accent)]">
-                    {user.xp} XP • Lvl {user.level} • {user.streakCount}d
-                  </p>
-                </div>
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[var(--surface-bg)] border border-[var(--border-primary)] flex items-center justify-center text-sm shrink-0">
+                {getAvatarEmoji(user.avatarId)}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveModal('settings');
-                  onClose();
-                }}
-                title="Profile Stats & Settings"
-                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--brand-accent)] hover:bg-[var(--surface-bg)] transition-colors"
-              >
-                <Settings className="w-4 h-4" />
-              </button>
+              <div className="min-w-0">
+                <p className="text-xs font-mono font-medium text-[var(--text-primary)] truncate max-w-[160px]">
+                  {user.displayName}
+                </p>
+                <p className="text-[10px] font-mono text-[var(--brand-accent)]">
+                  {user.xp} XP • Lvl {user.level} • {user.streakCount}d
+                </p>
+              </div>
             </div>
           ) : (
             <div className="flex items-center justify-between gap-2">

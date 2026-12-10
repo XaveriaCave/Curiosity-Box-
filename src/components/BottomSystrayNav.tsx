@@ -133,7 +133,7 @@ export const BottomSystrayNav: React.FC = () => {
     <nav
       ref={navRef}
       aria-label="Quick page navigator"
-      className="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100vw-24px)]"
+      className="lg:hidden fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-[calc(100vw-24px)]"
     >
       <div
         className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1.5 rounded-full border backdrop-blur-xl transition-colors duration-200 ${

@@ -2,7 +2,6 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import cors from 'cors';
-import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
 import { initializeApp as initializeAdminApp, getApps as getAdminApps, getApp as getAdminApp } from 'firebase-admin/app';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
@@ -10,9 +9,6 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 
 dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Load fallback projectId & databaseId from firebase-applet-config.json if present
 let appletConfig: { projectId?: string; firestoreDatabaseId?: string } = {};
@@ -195,6 +191,7 @@ function validateQuizQuestions(raw: unknown): ValidatedQuestion[] | null {
 }
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
 
 // CORS configuration: allow configured Firebase Hosting domains, APP_URL, and local dev
@@ -388,11 +385,12 @@ Requirements:
   }
 });
 
-// Vite middleware setup
+// Vite middleware setup (dev) vs static dist/ serving (production)
 async function startServer() {
   const httpServer = http.createServer(app);
+  const isCompiledServer = path.basename(process.argv[1] || '') === 'server.cjs';
 
-  if (process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV !== 'production' && !isCompiledServer) {
     const disableHmr = process.env.DISABLE_HMR === 'true';
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

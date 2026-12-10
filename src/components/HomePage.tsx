@@ -53,7 +53,11 @@ export const HomePage: React.FC = () => {
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-2xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(0,210,180,0.1)] border border-[rgba(0,210,180,0.25)] text-xs font-mono text-[var(--brand-accent)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--brand-accent)] animate-pulse" />
+              <span className="inline-flex items-center gap-1" aria-hidden="true">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-accent)] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-accent)] animate-pulse [animation-delay:150ms]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-accent)] animate-pulse [animation-delay:300ms]" />
+              </span>
               <span>CURIOUSITY BOX.IO // FREE PUBLIC BETA</span>
             </div>
 

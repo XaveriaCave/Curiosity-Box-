@@ -282,7 +282,7 @@ export const FloatingFeedbackButton: React.FC = () => {
       id="floating-beta-feedback-btn"
       onClick={() => setActiveModal('feedback')}
       title="Send Beta Feedback"
-      className={`fixed bottom-20 right-3 md:bottom-5 md:right-5 z-30 inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl border text-xs font-mono font-semibold shadow-2xl backdrop-blur-md transition-all active:scale-95 ${
+      className={`fixed bottom-20 right-3 lg:bottom-5 lg:right-5 z-30 inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl border text-xs font-mono font-semibold shadow-2xl backdrop-blur-md transition-all active:scale-95 ${
         isLight
           ? 'bg-white/95 border-teal-500/40 text-teal-700 hover:bg-[var(--brand-accent)] hover:text-white'
           : 'bg-[#0B2824]/95 border-[#00D2B4]/40 text-[#00D2B4] hover:bg-[#00D2B4] hover:text-[#051311]'
@@ -304,7 +304,7 @@ export const FeedbackToast: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-32 right-3 md:bottom-16 md:right-5 z-50 max-w-sm flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-mono ${
+      className={`fixed bottom-32 right-3 lg:bottom-16 lg:right-5 z-50 max-w-sm flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-mono ${
         isLight
           ? 'bg-white border-teal-300 text-slate-800'
           : 'bg-[#0B2824] border-emerald-400/50 text-emerald-200'

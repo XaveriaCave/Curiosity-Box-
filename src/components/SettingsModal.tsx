@@ -34,7 +34,8 @@ export const SettingsModal: React.FC = () => {
   const [avatarId, setAvatarId] = useState(user.avatarId);
   const [apiKey, setApiKey] = useState(() => getStoredUserApiKey());
   const [showApiKey, setShowApiKey] = useState(false);
-  const [savedFeedback, setSavedFeedback] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const avatars = [
@@ -48,13 +49,21 @@ export const SettingsModal: React.FC = () => {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    await updateUserProfile({
-      displayName: displayName.trim() || 'Learner',
-      avatarId,
-      geminiApiKey: apiKey.trim(),
-    });
-    setSavedFeedback(true);
-    setTimeout(() => setSavedFeedback(false), 2000);
+    if (saving) return;
+    setSaveError(null);
+    setSaving(true);
+    try {
+      await updateUserProfile({
+        displayName: displayName.trim() || 'Learner',
+        avatarId,
+        geminiApiKey: apiKey.trim(),
+      });
+      setActiveModal('none');
+    } catch {
+      setSaveError('Could not save changes right now. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -267,14 +276,17 @@ export const SettingsModal: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <span className="text-xs text-[var(--accent-success)] font-medium">
-                {savedFeedback ? 'Settings Saved!' : ''}
+              <span className="text-xs text-[var(--accent-danger)] font-medium">
+                {saveError || ''}
               </span>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[var(--brand-accent)] hover:brightness-110 text-[#051311] font-mono font-semibold text-xs shadow-cyber-glow transition-all"
+                disabled={saving}
+                className={`px-5 py-2 rounded-xl bg-[var(--brand-accent)] hover:brightness-110 font-mono font-semibold text-xs shadow-cyber-glow transition-all disabled:opacity-50 ${
+                  isLight ? 'text-white' : 'text-[#051311]'
+                }`}
               >
-                Save Changes
+                {saving ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
           </form>
